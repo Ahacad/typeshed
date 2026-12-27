@@ -1,4 +1,5 @@
 from _typeshed import Incomplete
+from collections.abc import Callable
 from re import Pattern
 from types import TracebackType
 from typing import Any, Literal, TypeAlias
@@ -31,7 +32,7 @@ class Connection(_mysql.connection):
     default_cursor: type[cursors.Cursor]
     executemany_fallback: Literal["loop", "multi"]
     cursorclass: type[cursors.BaseCursor]
-    encoders: Incomplete
+    encoders: dict[type, Callable[..., Any]]
     encoding: str
     messages: Incomplete
     def __init__(self, *args, executemany_fallback: Literal["loop", "multi"] = ..., **kwargs) -> None: ...

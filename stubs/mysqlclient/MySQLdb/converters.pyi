@@ -1,5 +1,6 @@
 import array
-from _typeshed import Incomplete
+from types import NoneType as NoneType
+from typing import Any
 
 from MySQLdb._exceptions import ProgrammingError as ProgrammingError
 from MySQLdb._mysql import string_literal as string_literal
@@ -15,7 +16,6 @@ from MySQLdb.times import (
     TimeDelta_or_None as TimeDelta_or_None,
 )
 
-NoneType: Incomplete
 ArrayType = array.array
 
 def Bool2Str(s, d): ...
@@ -27,4 +27,7 @@ def Thing2Literal(o, d): ...
 def Decimal2Literal(o, d): ...
 def array2Str(o, d): ...
 
-conversions: Incomplete
+# Maps field types to functions that parse a value, and Python types to
+# functions that turn an object into a SQL literal. A field type can also map to
+# a sequence of (flag mask, converter) pairs.
+conversions: dict[int | type, Any]
